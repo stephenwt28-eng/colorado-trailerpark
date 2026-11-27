@@ -1,1 +1,66 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f0e6;
+  --color-card: #fbf8f2;
+  --color-sand: #e9e0d0;
+  --color-line: #d9cfbf;
+  --color-field: #bdb2a1;
+  --color-ink: #2a2420;
+  --color-muted: #5e554c;
+  --color-timber: #6b4423;
+  --color-timber-dark: #4e3119;
+  --color-rust: #7a3412;
+  --color-rust-soft: #f3d9c7;
+  --color-pine: #233a2c;
+  --color-pine-soft: #d6e2d8;
+
+  --font-display: var(--font-zilla), Georgia, serif;
+  --font-sans: var(--font-source), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  a {
+    color: var(--color-timber);
+  }
+
+  a:hover {
+    color: var(--color-timber-dark);
+  }
+}
+
+/* Reusable classes so every button and form field looks the same. */
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md bg-timber px-5 font-bold text-paper no-underline hover:bg-timber-dark hover:text-paper disabled:cursor-wait disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-line bg-card px-4 font-semibold text-ink no-underline hover:bg-sand hover:text-ink disabled:cursor-wait disabled:opacity-60;
+  }
+  .btn-danger {
+    @apply inline-flex min-h-11 cursor-pointer items-center px-3 font-semibold text-rust hover:underline disabled:opacity-60;
+  }
+  .field-label {
+    @apply flex flex-col gap-1.5 font-semibold;
+  }
+  .field-input {
+    @apply min-h-11 rounded-md border border-field bg-white px-3 font-normal text-ink;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-card;
+  }
+  .page-title {
+    @apply font-display text-4xl leading-tight font-bold;
+  }
+  .section-title {
+    @apply font-display text-2xl font-bold;
+  }
+}
