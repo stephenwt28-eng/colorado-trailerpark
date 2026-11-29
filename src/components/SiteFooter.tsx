@@ -15,11 +15,15 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="font-bold">Management</p>
-          <p className="mt-1">
-            Phone: {site.phone}
-            <br />
-            Email: {site.email}
-          </p>
+          {site.contacts.map((c) => (
+            <p key={c.name} className="mt-1">
+              {c.name}
+              <br />
+              Phone: {c.phone}
+              <br />
+              Email: {c.email}
+            </p>
+          ))}
         </div>
         <div className="self-end">
           <Link href="/admin" className="text-base">

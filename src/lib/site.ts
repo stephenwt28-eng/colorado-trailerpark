@@ -4,8 +4,10 @@ export const site = {
   name: "211 Monroe",
   street: "211 Monroe Ave",
   cityStateZip: "Leadville, CO 80461",
-  phone: "[PHONE]",
-  email: "[EMAIL]",
+  contacts: [
+    { name: "Francine", phone: "(719) 293-4321", email: "frenchywebber@gmail.com" },
+    { name: "Roger", phone: "(719) 427-0004", email: "webberroger06@gmail.com" },
+  ],
   // Put the view photo at public/images/park-view.jpg,
   // then change null to "/images/park-view.jpg".
   heroPhoto: null as string | null,

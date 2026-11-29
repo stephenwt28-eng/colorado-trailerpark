@@ -79,7 +79,13 @@ export default async function HomePage() {
                 ))}
               </ul>
               <p className="mt-3">
-                Contact management at {site.phone} to ask about a lot.
+                Contact management to ask about a lot:{" "}
+                {site.contacts.map((c, i) => (
+                  <span key={c.name}>
+                    {i > 0 ? " · " : ""}
+                    {c.name} {c.phone}
+                  </span>
+                ))}
               </p>
             </>
           )}
@@ -149,9 +155,11 @@ export default async function HomePage() {
           >
             <span className="font-display text-2xl font-bold">Contact management</span>
             <span>
-              Phone: {site.phone}
-              <br />
-              Email: {site.email}
+              {site.contacts.map((c) => (
+                <span key={c.name} className="block">
+                  {c.name}: {c.phone}
+                </span>
+              ))}
             </span>
           </a>
         </div>
