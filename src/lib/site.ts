@@ -18,28 +18,35 @@ export const heritagePhotos: {
   src: string | null;
   caption: string;
 }[] = [
-  { label: "Miners at work", src: null, caption: "[Caption and photo credit]" },
-  { label: "Pack burros", src: null, caption: "[Caption and photo credit]" },
+  {
+    label: "Miners at work",
+    src: null,
+    caption: "Silver miners at the shaft head, Leadville, 1880s. Lake County Public Library.",
+  },
+  {
+    label: "Pack burros",
+    src: null,
+    caption: "A string of pack burros hauling ore down from the mines. Lake County Public Library.",
+  },
   {
     label: "Leadville street, 1880s",
     src: null,
-    caption: "[Caption and photo credit]",
+    caption: "Harrison Avenue during the Colorado Silver Boom. Lake County Public Library.",
   },
 ];
 
-// Put the PDFs in public/documents/, then change ready to true.
 export const documents = [
   {
     title: "Lease agreement",
-    description: "The lease every resident signs.",
+    description: "The lease every resident signs. (Sample document for demonstration.)",
     href: "/documents/lease.pdf",
-    ready: false,
+    ready: true,
   },
   {
     title: "Park rules and regulations",
-    description: "The rules for living at 211 Monroe.",
+    description: "The rules for living at 211 Monroe. (Sample document for demonstration.)",
     href: "/documents/rules-and-regulations.pdf",
-    ready: false,
+    ready: true,
   },
 ];
 

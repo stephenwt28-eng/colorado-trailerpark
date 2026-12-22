@@ -30,7 +30,7 @@ export function SiteHeader() {
         <nav aria-label="Main" className="flex flex-wrap gap-1.5">
           <NavLinks
             links={links}
-            linkClass="rounded-md px-3.5 py-2.5 font-semibold text-ink no-underline hover:bg-sand hover:text-ink"
+            linkClass="px-3.5 py-2.5 font-semibold text-ink no-underline hover:bg-sand hover:text-ink"
             activeClass="bg-sand"
           />
         </nav>

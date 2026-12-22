@@ -20,7 +20,7 @@ export function MessageForm({ emailCount }: { emailCount: number }) {
       {state.message && (
         <p
           role="status"
-          className={`rounded-md px-4 py-3 font-semibold ${
+          className={`px-4 py-3 font-semibold ${
             state.ok ? "bg-pine-soft text-pine" : "bg-rust-soft text-rust"
           }`}
         >
@@ -51,7 +51,7 @@ export function MessageForm({ emailCount }: { emailCount: number }) {
           Post on the public Announcements page
         </label>
       </fieldset>
-      <p className="rounded-md bg-sand px-3.5 py-3 text-[0.9375rem]">
+      <p className="bg-sand px-3.5 py-3 text-[0.9375rem]">
         Colorado requires notices that landlords must give residents to be in English and
         Spanish. Write both versions in the message when it is a required notice.
       </p>

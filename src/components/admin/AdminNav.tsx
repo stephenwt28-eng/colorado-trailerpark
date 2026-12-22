@@ -13,13 +13,13 @@ export function AdminNav() {
     <nav aria-label="Admin" className="flex flex-col gap-1">
       <NavLinks
         links={links}
-        linkClass="rounded-md p-3 font-semibold text-paper no-underline hover:bg-timber-dark hover:text-paper"
+        linkClass="p-3 font-semibold text-paper no-underline hover:bg-timber-dark hover:text-paper"
         activeClass="bg-timber"
       />
       <Link
         href="/"
         target="_blank"
-        className="rounded-md p-3 text-[#cfc5b4] no-underline hover:text-paper"
+        className="p-3 text-[#cfc5b4] no-underline hover:text-paper"
       >
         View public site ↗
       </Link>

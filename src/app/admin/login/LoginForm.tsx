@@ -14,7 +14,7 @@ export function LoginForm({ notice }: { notice: string | null }) {
       {error && (
         <p
           role="alert"
-          className="rounded-md bg-rust-soft px-4 py-3 font-semibold text-rust"
+          className="bg-rust-soft px-4 py-3 font-semibold text-rust"
         >
           {error}
         </p>

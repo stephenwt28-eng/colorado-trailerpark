@@ -26,7 +26,7 @@ export default function StateNoticesPage() {
           rel="noopener"
           className="card flex gap-4 p-6 text-ink no-underline hover:border-timber hover:text-ink"
         >
-          <span className="flex size-13 flex-none items-center justify-center rounded-lg bg-timber font-display text-xl font-bold text-paper">
+          <span className="flex size-13 flex-none items-center justify-center bg-timber font-display text-xl font-bold text-paper">
             EN
           </span>
           <span className="flex flex-col gap-1">
@@ -44,7 +44,7 @@ export default function StateNoticesPage() {
           lang="es"
           className="card flex gap-4 p-6 text-ink no-underline hover:border-timber hover:text-ink"
         >
-          <span className="flex size-13 flex-none items-center justify-center rounded-lg bg-timber font-display text-xl font-bold text-paper">
+          <span className="flex size-13 flex-none items-center justify-center bg-timber font-display text-xl font-bold text-paper">
             ES
           </span>
           <span className="flex flex-col gap-1">
@@ -82,7 +82,7 @@ export default function StateNoticesPage() {
         />
       </ul>
 
-      <div className="mt-10 max-w-3xl rounded-xl bg-sand px-6 py-5">
+      <div className="mt-10 max-w-3xl bg-sand px-6 py-5">
         <p>
           <strong>Printed copies are posted in the park.</strong> This page is an extra
           place to find them. It does not replace the printed notice.

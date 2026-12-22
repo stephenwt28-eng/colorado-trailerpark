@@ -26,7 +26,7 @@ export default function LeaseAndRulesPage() {
                 Open PDF
               </a>
             ) : (
-              <span className="rounded-md bg-sand px-4 py-2 font-semibold">
+              <span className="bg-sand px-4 py-2 font-semibold">
                 Coming soon
               </span>
             )}

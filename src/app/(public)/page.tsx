@@ -1,9 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BurroMark } from "@/components/BurroMark";
+import { PickaxeMark, StreetMark } from "@/components/HeritageIcons";
+import { MountainSilhouette } from "@/components/MountainSilhouette";
 import { formatDate, byLotNumber } from "@/lib/format";
 import { heritagePhotos, site } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Lot, Message } from "@/lib/types";
+
+// Parallel to heritagePhotos in site.ts: a stand-in icon for each photo
+// slot until real historical photos are set.
+const heritageIcons = [PickaxeMark, BurroMark, StreetMark];
 
 // Always fetch fresh data, so new announcements and lots show up right away.
 export const dynamic = "force-dynamic";
@@ -26,7 +33,7 @@ export default async function HomePage() {
     <main>
       {/* Hero */}
       <section className="mx-auto max-w-6xl px-6 pt-8">
-        <div className="relative flex h-[460px] items-end overflow-hidden rounded-xl bg-[#cfc5b4]">
+        <div className="relative flex h-[460px] items-end overflow-hidden bg-[#cfc5b4]">
           {site.heroPhoto ? (
             <Image
               src={site.heroPhoto}
@@ -37,9 +44,7 @@ export default async function HomePage() {
               className="object-cover"
             />
           ) : (
-            <p className="absolute top-4 right-4 rounded-full bg-paper/90 px-3 py-1 text-sm">
-              Photo coming soon
-            </p>
+            <MountainSilhouette className="absolute inset-0 h-full w-full" />
           )}
           <div className="relative w-full bg-ink/85 p-8 text-paper sm:p-10">
             <p className="text-sm tracking-[0.16em] text-sand uppercase">
@@ -58,7 +63,7 @@ export default async function HomePage() {
 
       {/* Lot availability */}
       <section aria-labelledby="lots-heading" className="mx-auto max-w-6xl px-6 pt-7">
-        <div className="rounded-xl border-2 border-timber bg-card px-7 py-6">
+        <div className="border-2 border-timber bg-card px-7 py-6">
           <h2 id="lots-heading" className="section-title">
             Lot availability
           </h2>
@@ -187,26 +192,29 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {heritagePhotos.map((photo) => (
-              <figure key={photo.label}>
-                <div className="relative flex h-56 items-center justify-center overflow-hidden rounded-lg bg-muted p-3 text-center text-sm">
-                  {photo.src ? (
-                    <Image
-                      src={photo.src}
-                      alt={photo.label}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 360px"
-                      className="object-cover sepia-[.35]"
-                    />
-                  ) : (
-                    <span>Historical photo: {photo.label}</span>
-                  )}
-                </div>
-                <figcaption className="mt-2 text-sm text-[#cfc5b4]">
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            ))}
+            {heritagePhotos.map((photo, i) => {
+              const Icon = heritageIcons[i];
+              return (
+                <figure key={photo.label}>
+                  <div className="relative flex h-56 items-center justify-center overflow-hidden bg-muted p-3 text-center text-sm">
+                    {photo.src ? (
+                      <Image
+                        src={photo.src}
+                        alt={photo.label}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 360px"
+                        className="object-cover sepia-[.35]"
+                      />
+                    ) : (
+                      <Icon className="h-20 w-28 text-[#cfc5b4]" />
+                    )}
+                  </div>
+                  <figcaption className="mt-2 text-sm text-[#cfc5b4]">
+                    {photo.caption}
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
         </div>
       </section>

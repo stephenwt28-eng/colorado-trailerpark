@@ -72,7 +72,7 @@ export default async function TenantsPage({ searchParams }: PageProps<"/admin/te
           + Add tenant
         </Link>
       </div>
-      <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-card">
+      <div className="mt-6 overflow-x-auto border border-line bg-card">
         <table className="w-full min-w-[760px] border-collapse text-left">
           <thead className="bg-sand">
             <tr>
@@ -125,7 +125,7 @@ export default async function TenantsPage({ searchParams }: PageProps<"/admin/te
                   <td className="px-4 py-3.5">{t.pets.length}</td>
                   <td className="px-4 py-3.5">
                     {open > 0 ? (
-                      <span className="rounded-full bg-rust-soft px-2.5 py-0.5 text-sm font-bold text-rust">
+                      <span className="bg-rust-soft px-2.5 py-0.5 text-sm font-bold text-rust">
                         {open} open
                       </span>
                     ) : (

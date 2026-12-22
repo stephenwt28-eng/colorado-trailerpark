@@ -351,7 +351,7 @@ export default async function TenantPage({ params }: PageProps<"/admin/tenants/[
                 <li key={n.id} className="card px-5 py-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-sm font-bold ${
+                      className={`px-2.5 py-0.5 text-sm font-bold ${
                         n.kind === "conversation"
                           ? "bg-sand text-ink"
                           : "bg-rust-soft text-rust"
@@ -360,11 +360,11 @@ export default async function TenantPage({ params }: PageProps<"/admin/tenants/[
                       {noticeLabel(n.kind)}
                     </span>
                     {n.resolved_on ? (
-                      <span className="rounded-full bg-pine-soft px-2.5 py-0.5 text-sm font-bold text-pine">
+                      <span className="bg-pine-soft px-2.5 py-0.5 text-sm font-bold text-pine">
                         Resolved {formatDate(n.resolved_on)}
                       </span>
                     ) : (
-                      <span className="rounded-full bg-ink px-2.5 py-0.5 text-sm font-bold text-paper">
+                      <span className="bg-ink px-2.5 py-0.5 text-sm font-bold text-paper">
                         Open
                       </span>
                     )}
