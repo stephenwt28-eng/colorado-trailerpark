@@ -1,5 +1,7 @@
--- 211 Monroe database schema
--- Run this whole file once in Supabase: SQL Editor -> New query -> paste -> Run.
+-- Baseline migration: captures the schema as it was already applied by hand
+-- (via supabase/schema.sql, SQL Editor) in Section 6 of the build guide.
+-- Do not re-run this against the original project without first marking it
+-- as already applied — see "Database migrations" in the README.
 
 -- =========================================================
 -- 1. Who counts as a manager (admin)

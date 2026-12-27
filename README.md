@@ -15,7 +15,7 @@ A public website and manager portal for 211 Monroe, a mobile home park in Leadvi
 
 - **Public site** (`src/app/(public)`): home page, announcements, lease & rules, Colorado state notices
 - **Manager portal** (`src/app/admin`, behind login): dashboard, tenants (with vehicles, pets, and a rule-violation/notice log), available lots, and group messaging
-- **Database schema** (`supabase/schema.sql`): tables, row-level security policies, and a private storage bucket for pet photos
+- **Database schema** (`supabase/migrations/`): tables, row-level security policies, and a private storage bucket for pet photos, tracked as [Supabase CLI migrations](https://supabase.com/docs/guides/local-development/overview#database-migrations)
 
 ## Setup
 
@@ -48,13 +48,15 @@ EMAIL_REPLY_TO=your-email@example.com
 - Until a sending domain is verified in Resend, email only works from `onboarding@resend.dev` and only *to* the address on your Resend account.
 - Never commit `.env.local` — it's already in `.gitignore`.
 
-### 4. Run the database schema
+### 4. Run the database migrations
 
 ```bash
-pbcopy < supabase/schema.sql
+npx supabase login
+npx supabase link --project-ref YOUR-PROJECT-REF
+npx supabase db push
 ```
 
-Paste the copied SQL into Supabase's **SQL Editor → New query** and click **Run**. This creates every table, the row-level security policies, and the private `pet-photos` storage bucket. There's no migration runner — this file is the schema, run once by hand.
+This creates every table, the row-level security policies, and the private `pet-photos` storage bucket by applying `supabase/migrations/` in order. `login` and `link` only need to be done once per machine.
 
 ### 5. Create a manager account
 
@@ -74,6 +76,26 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) for the public site, or [http://localhost:3000/admin](http://localhost:3000/admin) to sign in to the manager portal.
+
+## Database migrations
+
+Schema changes live in `supabase/migrations/` as timestamped SQL files, not as hand-edited one-off scripts. To make a schema change:
+
+```bash
+npx supabase migration new describe_the_change
+# edit the generated file in supabase/migrations/
+npx supabase db push
+```
+
+`supabase migration new` and `supabase db push` don't need the local Docker stack — they talk directly to the linked remote project.
+
+`20261227002428_initial_schema.sql` is a baseline: it captures the schema as it was already applied by hand (SQL Editor, one-time run) before migrations were set up. If you link the CLI to that same already-running project, mark the baseline as already applied instead of re-running it, or `db push` will fail with "relation already exists":
+
+```bash
+npx supabase migration repair --status applied 20261227002428
+```
+
+A brand-new, empty Supabase project doesn't need that step — `db push` just applies the baseline normally.
 
 ## Other commands
 
