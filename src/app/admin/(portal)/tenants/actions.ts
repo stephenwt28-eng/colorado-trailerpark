@@ -132,7 +132,14 @@ export async function deletePet(formData: FormData) {
     .single();
   if (error) throw new Error(error.message);
   if (pet.photo_path) {
-    await supabase.storage.from("pet-photos").remove([pet.photo_path]);
+    const { error: removeError } = await supabase.storage
+      .from("pet-photos")
+      .remove([pet.photo_path]);
+    // The pet row is already gone at this point, so don't fail the request
+    // over a leftover file — just leave a trail so it can be cleaned up.
+    if (removeError) {
+      console.error(`Failed to remove pet photo ${pet.photo_path}:`, removeError.message);
+    }
   }
   revalidatePath(tenantPage(tenantId));
 }
