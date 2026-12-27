@@ -49,6 +49,7 @@ export type Message = {
   body: string;
   is_announcement: boolean;
   emailed_count: number;
+  emailed_to: string[];
   created_at: string;
 };
 
